@@ -10,4 +10,78 @@ Parámetros y resultados esperados: PENDIENTE
 Evidencia de ejecución: PENDIENTE
 
 Este archivo contiene únicamente comentarios; no modifica la base.
+*/ 
+
+/*
+Cada funcion devuelve NULL si la entrada es NULL, fn_CalcularEdad devuelve la edad exacta en años
 */
+
+
+-- ===========================================================
+-- dbo.fn_CalcularEdad
+-- Edad exacta en anos: anos cumplidos a la fecha actual.
+
+CREATE OR ALTER FUNCTION dbo.fn_CalcularEdad
+(
+    @FechaNacimiento DATE
+)
+RETURNS INT
+AS
+BEGIN
+    DECLARE @Hoy DATE = CAST(GETDATE() AS DATE);
+    DECLARE @Edad INT;
+
+    IF @FechaNacimiento IS NULL
+        RETURN NULL;
+
+    SET @Edad = DATEDIFF(YEAR, @FechaNacimiento, @Hoy);
+
+    IF MONTH(@FechaNacimiento) > MONTH(@Hoy)
+       OR (MONTH(@FechaNacimiento) = MONTH(@Hoy)
+           AND DAY(@FechaNacimiento) > DAY(@Hoy))
+    BEGIN
+        SET @Edad = @Edad - 1;
+    END;
+
+    RETURN @Edad;
+END;
+GO
+
+-- ============================================================
+-- dbo.fn_CalcularPrecioConIVA
+-- Precio de lista con 16% de IVA.}
+
+CREATE OR ALTER FUNCTION dbo.fn_CalcularPrecioConIVA
+(
+    @PrecioLista MONEY
+)
+RETURNS MONEY
+AS
+BEGIN
+    IF @PrecioLista IS NULL
+        RETURN NULL;
+
+    RETURN @PrecioLista * 1.16;
+END;
+GO
+
+-- ============================================================
+-- dbo.fn_EvaluarCredito
+-- 'Aprobado' si el limite es mayor o igual a $7,500.
+
+CREATE OR ALTER FUNCTION dbo.fn_EvaluarCredito
+(
+    @LimiteCredito MONEY
+)
+RETURNS NVARCHAR(20)
+AS
+BEGIN
+    IF @LimiteCredito IS NULL
+        RETURN NULL;
+
+    IF @LimiteCredito >= 7500
+        RETURN N'Aprobado';
+
+    RETURN N'No aprobado';
+END;
+GO
