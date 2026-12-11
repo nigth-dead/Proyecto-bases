@@ -224,7 +224,7 @@ Esta plantilla contiene tareas pendientes, no una solución terminada. Completen
 - [x] Roles y permisos verificados con conexiones de cada usuario.
 - [x] Tres UDFs, tres vistas y doce SPs implementados.
 - [x] Pruebas por SP: parámetros, resultado esperado, resultado observado y estados aplicables 200/400/500; consultas de uno/todos y ausencia de registros.
-- [ ] Evidencia de rollback y ausencia de transacciones abiertas tras errores.
+- [x] Evidencia de rollback y ausencia de transacciones abiertas tras errores.
 - [x] Cadena Full/diferencial/log y recuperación STOPAT demostradas.
 - [x] Notebooks ejecutados con evidencias legibles y sin secretos.
 - [x] PDF final en `06_entrega_final/` y enlace público del ZIP registrados.
