@@ -1,7 +1,7 @@
 /*
 Proyecto integrador ABD
 Archivo: 02_limpieza_objetos.sql
-Equipo: PENDIENTE
+Equipo: 1
 
 Elimina con SQL dinámico los 10 procedimientos almacenados predeterminados
 que trae AdventureWorks2014, dejando la base limpia para la arquitectura

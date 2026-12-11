@@ -31,6 +31,7 @@ proyecto-integrador-abd/
 │   └── 01_logins_y_roles.sql          # Creación de Logins, Users, Roles y asignación de permisos
 │
 ├── 03_programacion_tsql/              # Fase 3 y 4: UDFs, Vistas y SPs (20 pts)
+│   ├── 00_migracion_customer_creditlimit.sql  # Migración: agrega CreditLimit a Sales.Customer
 │   ├── 01_funciones_escalares.sql     # UDFs (Edad, IVA 16%, Crédito aprobado)
 │   ├── 02_vistas.sql                  # Vistas consolidadas (Empleados, Personas, Clientes)
 │   ├── 03_spi_employee.sql            # SPs (Insert) - Empleados
@@ -184,10 +185,10 @@ Esta plantilla contiene tareas pendientes, no una solución terminada. Completen
 | Nombre completo | Matrícula | Rol operativo |
 
 | Jose Luis Lucas Landa | s24013371 | PROGRAMACION TSQL PRODUCTOS |
-| Erick Iray Gutierez Del Angel | s24013344 | PROGRAMACION TSQL CLIENTES |
-| Kendar Emmanuel Strop Garcia| s24013382 | RESPALDOS Y RECUPERACION |
+| Gutiérrez del Ángel Erick Eray | s24013344 | PROGRAMACION TSQL EMPLEADOS |
+| Kendar Emmanuel Strop Garcia | s24013382 | PROGRAMACION TSQL Y RESPALDOS |
 | Edgar Alejandro Cortes Martinez | s24013366 | RESTAURACION |
-| Jose Manuel Martinez Galicia | s24013392 | LOGINS Y ROLES |
+| Martinez Galicia José Emmanuel | s24013392 | LOGINS Y ROLES |
 
 **Docente:** MILLAN MARTINEZ MAX WILLIAM 
 **Fecha de entrega:** 11/12/2026 

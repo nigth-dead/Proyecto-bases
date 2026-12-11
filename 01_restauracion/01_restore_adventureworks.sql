@@ -1,7 +1,7 @@
 /*
 Proyecto integrador ABD
 Archivo: 01_restore_adventureworks.sql
-Equipo: PENDIENTE
+Equipo: 1
 
 Restaura la base AdventureWorks2014 desde el respaldo oficial y verifica
 su integridad y contenido. No sobrescribe bases existentes: si
