@@ -33,3 +33,41 @@ INNER JOIN HumanResources.Department AS d
     ON d.DepartmentID = h.DepartmentID
 INNER JOIN HumanResources.Shift AS s
     ON s.ShiftID = h.ShiftID;
+
+
+
+
+
+/*-------------------------------------------------------------
+
+VISTA vw_DirectorioPersonasFinanzas
+
+---------------------------------------------------------------*/
+
+GO
+
+CREATE OR ALTER VIEW dbo.vw_DirectorioPersonasFinanzas
+AS
+SELECT
+    p.BusinessEntityID AS Id,
+    p.FirstName AS Nombre,
+    p.LastName AS Apellido,
+    ISNULL(ea.EmailAddress, N'Sin correo') AS Correo,
+    ISNULL(pp.PhoneNumber, N'Sin telefono') AS Telefono,
+    ISNULL(pnt.Name, N'Sin telefono') AS TipoTelefono,
+    ISNULL(cc.CardType, N'Sin tarjeta') AS TipoTarjeta,
+    ISNULL(RIGHT(cc.CardNumber, 4), N'Sin tarjeta') AS UltimosDigitosTarjeta,
+    cc.ExpMonth AS MesVencimiento,
+    cc.ExpYear AS AnioVencimiento
+FROM Person.Person AS p
+LEFT JOIN Person.EmailAddress AS ea
+    ON ea.BusinessEntityID = p.BusinessEntityID
+LEFT JOIN Person.PersonPhone AS pp
+    ON pp.BusinessEntityID = p.BusinessEntityID
+LEFT JOIN Person.PhoneNumberType AS pnt
+    ON pnt.PhoneNumberTypeID = pp.PhoneNumberTypeID
+LEFT JOIN Sales.PersonCreditCard AS pcc
+    ON pcc.BusinessEntityID = p.BusinessEntityID
+LEFT JOIN Sales.CreditCard AS cc
+    ON cc.CreditCardID = pcc.CreditCardID;
+GO
