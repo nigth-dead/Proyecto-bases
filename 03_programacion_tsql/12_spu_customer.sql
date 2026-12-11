@@ -11,26 +11,6 @@ Evidencia de ejecución: PENDIENTE
 
 Este archivo contiene únicamente comentarios; no modifica la base.
 */
-/*
-
-
-Precondiciones:
-- Base AdventureWorks2014 restaurada y limpia (fase 01).
-- Migracion 00_migracion_customer_creditlimit.sql ya corrida.
-- Cliente existente en Sales.Customer.
-
-Parametros y resultados esperados:
-- @Estado 200 si se actualizo el cliente,
-  400 si el cliente no existe, si un valor enviado no pasa la validacion,
-  o si el cambio dejaria al cliente sin persona ni tienda, o con ambas,
-  500 si ocurre un error interno.
-- Actualizacion parcial: NULL es conservar el valor actual.
-  Excepcion: CreditLimit no se puede poner en NULL con este SP;
-  NULL en @CreditLimit conserva el limite actual (igual que en spu_product).
-
-Evidencia de ejecucion: 03_programacion_tsql\Evidencia_SP_Customer\spu_Customer.png
-*/
-
 SET QUOTED_IDENTIFIER ON;
 SET ANSI_NULLS ON;
 GO
@@ -40,7 +20,6 @@ CREATE OR ALTER PROCEDURE Sales.spu_customer
     @PersonID INT = NULL,
     @StoreID INT = NULL,
     @TerritoryID INT = NULL,
-    @AccountNumber VARCHAR(10) = NULL,
     @CreditLimit MONEY = NULL,
     @Estado INT OUTPUT,
     @Mensaje NVARCHAR(4000) OUTPUT
@@ -88,13 +67,6 @@ BEGIN
         RETURN;
     END;
 
-    -- Nota: con actualizacion parcial no se puede quitar la persona o la
-    -- tienda poniendo NULL, porque NULL es "conservar". Para cambiar de
-    -- persona a tienda (o al reves) hay que pasar el nuevo ID y, en la
-    -- misma llamada, el otro no se puede limpiar; ese cambio se hace
-    -- borrando y recreando el cliente, o con un UPDATE directo.
-    -- Por eso aqui solo se valida el estado final con los valores enviados.
-
     IF @TerritoryID IS NOT NULL
        AND NOT EXISTS (SELECT 1 FROM Sales.SalesTerritory WHERE TerritoryID = @TerritoryID)
     BEGIN
@@ -137,15 +109,6 @@ BEGIN
         RETURN;
     END;
 
-    IF @AccountNumber IS NOT NULL
-       AND EXISTS (SELECT 1 FROM Sales.Customer
-                   WHERE AccountNumber = @AccountNumber AND CustomerID <> @CustomerID)
-    BEGIN
-        SET @Estado = 400;
-        SET @Mensaje = N'Ya existe otro cliente con ese AccountNumber.';
-        RETURN;
-    END;
-
     IF @CreditLimit IS NOT NULL AND @CreditLimit < 0
     BEGIN
         SET @Estado = 400;
@@ -160,7 +123,6 @@ BEGIN
         SET PersonID = ISNULL(@PersonID, PersonID),
             StoreID = ISNULL(@StoreID, StoreID),
             TerritoryID = ISNULL(@TerritoryID, TerritoryID),
-            AccountNumber = ISNULL(@AccountNumber, AccountNumber),
             CreditLimit = ISNULL(@CreditLimit, CreditLimit),
             ModifiedDate = GETDATE()
         WHERE CustomerID = @CustomerID;

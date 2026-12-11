@@ -11,59 +11,6 @@ Evidencia de ejecución: PENDIENTE
 
 Este archivo contiene únicamente comentarios; no modifica la base.
 */
-/*
-
-
-Precondiciones:
-- Base AdventureWorks2014 restaurada y limpia (fase 01).
-- Migracion 00_migracion_customer_creditlimit.sql ya corrida:
-  Sales.Customer.CreditLimit (MONEY NULL) existe.
-- dbo.fn_EvaluarCredito ya creada (01_funciones_escalares.sql).
-- Conexion con permisos de escritura (sa o db_owner).
-- Un cliente es UNA persona O UNA tienda, nunca ambas y nunca ninguna:
-  @PersonID o @StoreID, exactamente uno, y debe existir.
-  PersonID referencia a Person.Person, StoreID a Sales.Store.
-
-Parametros y resultados esperados:
-- @Estado 200 si se creo el cliente (@NuevoId con el CustomerID nuevo),
-  400 si falla una validacion (sin persona ni tienda, ambas a la vez,
-  persona/tienda/territorio inexistente, persona o tienda ya cliente,
-  AccountNumber duplicado, CreditLimit negativo),
-  500 si ocurre un error del servidor.
-- @AccountNumber es opcional: si viene NULL se genera 'AW' + el siguiente
-  CustomerID con 8 digitos (AW00030119, ...), como en AdventureWorks.
-- @CreditLimit es opcional (NULL = sin limite registrado;
-  fn_EvaluarCredito(NULL) devuelve NULL).
-
-Evidencia de ejecucion: 03_programacion_tsql\Evidencia_SP_Customer\spi_Customer.png
-*/
-
-/*
-
-MIGRACION - Sales.Customer.CreditLimit
-
-Decision documentada (aprobada por Kendar, 2026-12-11):
-Sales.Customer en AdventureWorks2014 NO tiene columna CreditLimit, y
-FirstName / MiddleName viven en Person.Person via PersonID.
-El enunciado pide que sps_customer devuelva Id, FirstName, MiddleName,
-AccountNumber, CreditLimit y el estatus de credito con
-dbo.fn_EvaluarCredito (umbral $7,500).
-
-Por eso se agrega la columna aqui, antes de crear los SPs 11-14:
-  ALTER TABLE Sales.Customer ADD CreditLimit MONEY NULL;
-
-- MONEY NULL: los clientes que ya existian quedan con CreditLimit NULL,
-  y fn_EvaluarCredito(NULL) devuelve NULL, segun su contrato.
-  No se inventa un limite para los clientes historicos.
-- Los SPs nuevos reciben @CreditLimit como parametro y lo guardan.
-- Correr este archivo UNA sola vez, antes de los archivos 11-14.
-  Es idempotente: si la columna ya existe, no hace nada.
-- No toca ninguna otra tabla ni columna.
-
-Precondiciones: base AdventureWorks2014 restaurada y limpia (fase 01),
-conexion con permisos de escritura (sa o db_owner).
-*/
-
 USE AdventureWorks2014;
 GO
 
@@ -96,7 +43,6 @@ WHERE c.object_id = OBJECT_ID(N'Sales.Customer')
   AND c.name = N'CreditLimit';
 GO
 
-
 SET QUOTED_IDENTIFIER ON;
 SET ANSI_NULLS ON;
 GO
@@ -105,7 +51,6 @@ CREATE OR ALTER PROCEDURE Sales.spi_customer
     @PersonID INT = NULL,
     @StoreID INT = NULL,
     @TerritoryID INT,
-    @AccountNumber VARCHAR(10) = NULL,
     @CreditLimit MONEY = NULL,
     @NuevoId INT OUTPUT,
     @Estado INT OUTPUT,
@@ -177,14 +122,6 @@ BEGIN
         RETURN;
     END;
 
-    IF @AccountNumber IS NOT NULL
-       AND EXISTS (SELECT 1 FROM Sales.Customer WHERE AccountNumber = @AccountNumber)
-    BEGIN
-        SET @Estado = 400;
-        SET @Mensaje = N'Ya existe un cliente con ese AccountNumber.';
-        RETURN;
-    END;
-
     IF @CreditLimit IS NOT NULL AND @CreditLimit < 0
     BEGIN
         SET @Estado = 400;
@@ -195,20 +132,12 @@ BEGIN
     BEGIN TRY
         BEGIN TRANSACTION;
 
-        -- AccountNumber automatico si no viene: 'AW' + siguiente CustomerID.
-        IF @AccountNumber IS NULL
-        BEGIN
-            SET @AccountNumber = N'AW' + RIGHT(
-                N'00000000' + CAST(
-                    (SELECT ISNULL(MAX(CustomerID), 0) + 1 FROM Sales.Customer)
-                    AS NVARCHAR(10)),
-                8);
-        END;
-
+        -- AccountNumber NO se inserta: es columna calculada,
+        -- SQL Server la genera como 'AW' + CustomerID con 8 digitos.
         INSERT INTO Sales.Customer
-            (PersonID, StoreID, TerritoryID, AccountNumber, CreditLimit)
+            (PersonID, StoreID, TerritoryID, CreditLimit)
         VALUES
-            (@PersonID, @StoreID, @TerritoryID, @AccountNumber, @CreditLimit);
+            (@PersonID, @StoreID, @TerritoryID, @CreditLimit);
 
         SET @NuevoId = SCOPE_IDENTITY();
 

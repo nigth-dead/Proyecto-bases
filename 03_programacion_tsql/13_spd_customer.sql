@@ -11,20 +11,6 @@ Evidencia de ejecución: PENDIENTE
 
 Este archivo contiene únicamente comentarios; no modifica la base.
 */
-Precondiciones:
-- Base AdventureWorks2014 restaurada y limpia (fase 01).
-- Cliente existente en Sales.Customer.
-
-Parametros y resultados esperados:
-- @Estado 200 si se elimino el cliente,
-  400 si el cliente no existe o si tiene ventas en Sales.SalesOrderHeader,
-  500 si ocurre un error interno.
-- BAJA FISICA, no logica: Sales.Customer no tiene columna
-  DiscontinuedDate ni equivalente (a diferencia de Production.Product).
-  Por eso se hace DELETE, solo si no tiene pedidos.
-
-Evidencia de ejecucion: 03_programacion_tsql\Evidencia_SP_Customer\spd_Customer.png
-*/
 
 SET QUOTED_IDENTIFIER ON;
 SET ANSI_NULLS ON;
