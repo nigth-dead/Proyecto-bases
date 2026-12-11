@@ -22,6 +22,10 @@ Evidencia de ejecucion: 03_programacion_tsql\Evidencia_Vistas\vw_Empleados.png, 
 */
 
 
+SET QUOTED_IDENTIFIER ON;
+SET ANSI_NULLS ON;
+GO
+
 CREATE OR ALTER VIEW dbo.vw_EmpleadosDepartamento
 AS
 SELECT
