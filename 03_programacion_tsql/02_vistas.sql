@@ -1,5 +1,5 @@
 /*
-Proyecto integrador ABD — PLANTILLA SIN IMPLEMENTACIÓN
+Proyecto integrador ABD
 Archivo: 02_vistas.sql
 Equipo: PENDIENTE
 
