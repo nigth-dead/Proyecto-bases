@@ -1,15 +1,14 @@
 /*
-Proyecto integrador ABD — PLANTILLA SIN IMPLEMENTACIÓN
+Proyecto integrador ABD
 Archivo: 02_vistas.sql
-Equipo: PENDIENTE
+Equipo: Equipo 1
 
-TODO: Implementar vw_EmpleadosDepartamento, vw_DirectorioPersonasFinanzas y vw_ClientesTerritorios. Usar nombres calificados y columnas explícitas; justificar JOINs, cardinalidad y optimización. Revisar historial de departamentos y multiplicidad de contactos. No publicar datos financieros reales en evidencias.
-
-Precondiciones: base AdventureWorks2014 restaurada y limpia (fase 01)
-Parámetros y resultados esperados: Muestra BusninessEntityID, Nombre, Apellido, Puesto, Fecha de contratación, Departamento, Grupo y Turno en elque se encuentra el trabajador
-Evidencia de ejecución: 03_programacion_tsql\Evidencia_Vistas\vw_Empleados.png
-
-Este archivo contiene únicamente comentarios; no modifica la base.
+Precondiciones: Base AdventureWorks2014 restaurada y limpia.
+Parametros y resultados esperados:
+- vw_EmpleadosDepartamento muestra Id, Nombre, Apellido, Puesto, FechaContratacion, Departamento, Grupo y Turno del trabajador, solo con su departamento actual (EndDate IS NULL en EmployeeDepartmentHistory).
+- vw_DirectorioPersonasFinanzas muestra Id, Nombre, Apellido, Correo, Telefono, TipoTelefono, TipoTarjeta, UltimosDigitosTarjeta, MesVencimiento y AnioVencimiento de las personas, con LEFT JOIN para que salgan aunque no tengan correo, telefono o tarjeta; de la tarjeta solo se muestran los ultimos 4 digitos.
+- vw_ClientesTerritorios muestra los clientes vinculados con sus respectivos territorios y regiones asignadas.
+Evidencia de ejecucion: 03_programacion_tsql\Evidencia_Vistas\vw_Empleados.png, 03_programacion_tsql\Evidencia_Vistas\vw_DirectorioPersonasFinanzas.png, 03_programacion_tsql\Evidencia_Vistas\vw_ClientesTerritorios.png
 */
 
 CREATE OR ALTER VIEW dbo.vw_EmpleadosDepartamento

@@ -1,15 +1,11 @@
 /*
-Proyecto integrador ABD — PLANTILLA SIN IMPLEMENTACIÓN
+Proyecto integrador ABD
 Archivo: 09_spd_product.sql
-Equipo: PENDIENTE
+Equipo: Equipo 1
 
-TODO: Eliminar en Production.Product: implementar spd_product con esquema explícito. Validar campos, duplicados, existencia y claves foráneas; documentar dependencias y asegurar atomicidad. Usar @Estado y @Mensaje OUTPUT (200/400/500), TRY/CATCH, transacciones, COMMIT/ROLLBACK y ERROR_MESSAGE según el enunciado. Definir parámetros y contrato; probar casos válidos, inválidos y errores controlados.
-
-Precondiciones: PENDIENTE
-Parámetros y resultados esperados: PENDIENTE
-Evidencia de ejecución: PENDIENTE
-
-Este archivo contiene únicamente comentarios; no modifica la base.
+Precondiciones: Base AdventureWorks2014 restaurada y limpia, producto existente en Production.Product, conexion con permisos de escritura.
+Parametros y resultados esperados: @Estado 200 si se dio de baja el producto, 400 si el producto no existe o si ya estaba dado de baja, 500 si ocurre un error interno. Baja logica: se marca DiscontinuedDate con la fecha actual, no es DELETE fisico.
+Evidencia de ejecucion: 03_programacion_tsql\Evidencia_SP_Product\spd_Product.png
 */
 
 CREATE OR ALTER PROCEDURE Production.spd_product
