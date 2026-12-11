@@ -8,6 +8,10 @@ Parametros y resultados esperados: @Estado 200 si se creo el producto (@NuevoId 
 Evidencia de ejecucion: 03_programacion_tsql\Evidencia_SP_Product\spi_Product.png
 */
 
+SET QUOTED_IDENTIFIER ON;
+SET ANSI NULLS ON;
+GO
+    
 CREATE OR ALTER PROCEDURE Production.spi_product
     @Name NVARCHAR(50),
     @ProductNumber NVARCHAR(25),
