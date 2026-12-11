@@ -9,7 +9,7 @@ Evidencia de ejecucion: 03_programacion_tsql\Evidencia_SP_Product\spu_Product.pn
 */
 
 SET QUOTED_IDENTIFIER ON;
-SET ANSI NULLS ON;
+SET ANSI_NULLS ON;
 GO
     
 CREATE OR ALTER PROCEDURE Production.spu_product
