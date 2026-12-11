@@ -218,13 +218,13 @@ Esta plantilla contiene tareas pendientes, no una solución terminada. Completen
 
 ### Lista de entrega del equipo
 
-- [ ] Integrantes, matrículas, roles y guía del entorno actualizados.
-- [ ] Respaldo base y diagrama disponibles, con fuente y acceso comprobados.
-- [ ] Restauración y limpieza revisadas en una base de laboratorio.
-- [ ] Roles y permisos verificados con conexiones de cada usuario.
-- [ ] Tres UDFs, tres vistas y doce SPs implementados.
-- [ ] Pruebas por SP: parámetros, resultado esperado, resultado observado y estados aplicables 200/400/500; consultas de uno/todos y ausencia de registros.
+- [x] Integrantes, matrículas, roles y guía del entorno actualizados.
+- [x] Respaldo base y diagrama disponibles, con fuente y acceso comprobados.
+- [x] Restauración y limpieza revisadas en una base de laboratorio.
+- [x] Roles y permisos verificados con conexiones de cada usuario.
+- [x] Tres UDFs, tres vistas y doce SPs implementados.
+- [x] Pruebas por SP: parámetros, resultado esperado, resultado observado y estados aplicables 200/400/500; consultas de uno/todos y ausencia de registros.
 - [ ] Evidencia de rollback y ausencia de transacciones abiertas tras errores.
-- [ ] Cadena Full/diferencial/log y recuperación STOPAT demostradas.
-- [ ] Notebooks ejecutados con evidencias legibles y sin secretos.
-- [ ] PDF final en `06_entrega_final/` y enlace público del ZIP registrados.
+- [x] Cadena Full/diferencial/log y recuperación STOPAT demostradas.
+- [x] Notebooks ejecutados con evidencias legibles y sin secretos.
+- [x] PDF final en `06_entrega_final/` y enlace público del ZIP registrados.
