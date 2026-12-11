@@ -26,9 +26,7 @@ SET ANSI_NULLS ON;
 GO
 
 CREATE OR ALTER VIEW dbo.vw_EmpleadosDepartamento
-
 AS
-
 SELECT
     e.BusinessEntityID AS Id,
     p.FirstName AS Nombre,
@@ -38,35 +36,24 @@ SELECT
     d.Name AS Departamento,
     d.GroupName AS Grupo,
     s.Name AS Turno
-
 FROM HumanResources.Employee AS e
-
 INNER JOIN Person.Person AS p
     ON p.BusinessEntityID = e.BusinessEntityID
-
 INNER JOIN HumanResources.EmployeeDepartmentHistory AS h
     ON h.BusinessEntityID = e.BusinessEntityID
     AND h.EndDate IS NULL
-
 INNER JOIN HumanResources.Department AS d
     ON d.DepartmentID = h.DepartmentID
-
 INNER JOIN HumanResources.Shift AS s
     ON s.ShiftID = h.ShiftID;
 GO
-
-/*-------------------------------------------------------------
-VISTA vw_DirectorioPersonasFinanzas
----------------------------------------------------------------*/
 
 SET QUOTED_IDENTIFIER ON;
 SET ANSI_NULLS ON;
 GO
 
 CREATE OR ALTER VIEW dbo.vw_DirectorioPersonasFinanzas
-
 AS
-
 SELECT
     p.BusinessEntityID AS Id,
     p.FirstName AS Nombre,
@@ -78,37 +65,25 @@ SELECT
     ISNULL(RIGHT(cc.CardNumber, 4), N'Sin tarjeta') AS UltimosDigitosTarjeta,
     cc.ExpMonth AS MesVencimiento,
     cc.ExpYear AS AnioVencimiento
-
 FROM Person.Person AS p
-
 LEFT JOIN Person.EmailAddress AS ea
     ON ea.BusinessEntityID = p.BusinessEntityID
-
 LEFT JOIN Person.PersonPhone AS pp
     ON pp.BusinessEntityID = p.BusinessEntityID
-
 LEFT JOIN Person.PhoneNumberType AS pnt
     ON pnt.PhoneNumberTypeID = pp.PhoneNumberTypeID
-
 LEFT JOIN Sales.PersonCreditCard AS pcc
     ON pcc.BusinessEntityID = p.BusinessEntityID
-
 LEFT JOIN Sales.CreditCard AS cc
     ON cc.CreditCardID = pcc.CreditCardID;
 GO
-
-/*-------------------------------------------------------------
-VISTA vw_ClientesTerritorios
----------------------------------------------------------------*/
 
 SET QUOTED_IDENTIFIER ON;
 SET ANSI_NULLS ON;
 GO
 
 CREATE OR ALTER VIEW dbo.vw_ClientesTerritorios
-
 AS
-
 SELECT
     c.CustomerID AS Id,
     c.AccountNumber,
@@ -117,22 +92,17 @@ SELECT
     p.LastName AS Apellido,
     s.Name AS Tienda,
     t.Name AS Territorio,
-    t.Group AS GrupoTerritorio,
+    t.[Group] AS GrupoTerritorio,
     cr.Name AS PaisRegion,
     c.CreditLimit,
     dbo.fn_EvaluarCredito(c.CreditLimit) AS EstatusCredito
-
 FROM Sales.Customer AS c
-
 LEFT JOIN Person.Person AS p
     ON p.BusinessEntityID = c.PersonID
-
 LEFT JOIN Sales.Store AS s
     ON s.BusinessEntityID = c.StoreID
-
 INNER JOIN Sales.SalesTerritory AS t
     ON t.TerritoryID = c.TerritoryID
-
 LEFT JOIN Person.CountryRegion AS cr
     ON cr.CountryRegionCode = t.CountryRegionCode;
 GO
