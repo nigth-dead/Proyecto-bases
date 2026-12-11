@@ -164,7 +164,7 @@ IF NOT EXISTS (
     SELECT 1 FROM sys.database_role_members rm
     JOIN sys.database_principals r ON r.principal_id = rm.role_principal_id
     JOIN sys.database_principals m ON m.principal_id = rm.member_principal_id
-    WHERE r.name = N'rol    _sales' AND m.name = N'usr_sales')
+    WHERE r.name = N'rol_sales' AND m.name = N'usr_sales')
     ALTER ROLE rol_sales ADD MEMBER usr_sales;
 
 IF NOT EXISTS (
