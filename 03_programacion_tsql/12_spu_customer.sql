@@ -1,15 +1,23 @@
 /*
-Proyecto integrador ABD — PLANTILLA SIN IMPLEMENTACIÓN
-Archivo: 12_spu_customer.sql
-Equipo: PENDIENTE
+Proyecto integrador ABD
+Archivo: 03_programacion_tsql/12_spu_customer.sql
+Equipo: Equipo 1
 
-TODO: Actualizar en Sales.Customer: implementar spu_customer con esquema explícito. Validar campos, duplicados, existencia y claves foráneas; documentar dependencias y asegurar atomicidad. Usar @Estado y @Mensaje OUTPUT (200/400/500), TRY/CATCH, transacciones, COMMIT/ROLLBACK y ERROR_MESSAGE según el enunciado. Definir parámetros y contrato; probar casos válidos, inválidos y errores controlados.
 
-Precondiciones: PENDIENTE
-Parámetros y resultados esperados: PENDIENTE
-Evidencia de ejecución: PENDIENTE
+Actualizar en Sales.Customer: implementar spu_customer.
+Actualizacion parcial, NULL = mantener el valor actual.
+Valida que el cliente exista, duplicados (PersonID / StoreID),
+existencia de PersonID, StoreID y TerritoryID, y CreditLimit negativo.
+Usa @Estado y @Mensaje OUTPUT (200/400/500), TRY/CATCH,
+transacciones y COMMIT/ROLLBACK.
 
-Este archivo contiene únicamente comentarios; no modifica la base.
+AccountNumber NO se actualiza: es columna calculada.
+
+Precondiciones: Base AdventureWorks2014 restaurada y limpia.
+Migracion 00_migracion_customer_creditlimit.sql ya corrida
+(Sales.Customer.CreditLimit existe).
+
+Evidencia: 03_programacion_tsql\Evidencia_SP_Customer\spu_Customer.png
 */
 SET QUOTED_IDENTIFIER ON;
 SET ANSI_NULLS ON;

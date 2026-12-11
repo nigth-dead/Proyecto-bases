@@ -2,7 +2,7 @@
 Proyecto integrador ABD
 Archivo: 03_programacion_tsql/02_vistas.sql
 Equipo: Equipo 1
-Rol: Ingeniero de Programacion T-SQL y Respaldos (Kendar Strop, S24013382)
+
 
 Precondiciones: Base AdventureWorks2014 restaurada y limpia.
 Migracion 00_migracion_customer_creditlimit.sql ya corrida
@@ -21,9 +21,6 @@ al insertar/actualizar tablas con indices (Msg 1934, como le paso a spi_product)
 Evidencia de ejecucion: 03_programacion_tsql\Evidencia_Vistas\vw_Empleados.png, 03_programacion_tsql\Evidencia_Vistas\vw_DirectorioPersonasFinanzas.png, 03_programacion_tsql\Evidencia_Vistas\vw_ClientesTerritorios.png
 */
 
-SET QUOTED_IDENTIFIER ON;
-SET ANSI_NULLS ON;
-GO
 
 CREATE OR ALTER VIEW dbo.vw_EmpleadosDepartamento
 AS

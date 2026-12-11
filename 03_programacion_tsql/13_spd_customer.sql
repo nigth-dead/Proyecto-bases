@@ -1,15 +1,20 @@
 /*
-Proyecto integrador ABD — PLANTILLA SIN IMPLEMENTACIÓN
-Archivo: 13_spd_customer.sql
-Equipo: PENDIENTE
+Proyecto integrador ABD
+Archivo: 03_programacion_tsql/13_spd_customer.sql
+Equipo: Equipo 1
 
-TODO: Eliminar en Sales.Customer: implementar spd_customer con esquema explícito. Validar campos, duplicados, existencia y claves foráneas; documentar dependencias y asegurar atomicidad. Usar @Estado y @Mensaje OUTPUT (200/400/500), TRY/CATCH, transacciones, COMMIT/ROLLBACK y ERROR_MESSAGE según el enunciado. Definir parámetros y contrato; probar casos válidos, inválidos y errores controlados.
 
-Precondiciones: PENDIENTE
-Parámetros y resultados esperados: PENDIENTE
-Evidencia de ejecución: PENDIENTE
+Eliminar en Sales.Customer: implementar spd_customer.
+Eliminacion fisica (DELETE). Sales.Customer no tiene
+DiscontinuedDate, por eso no es baja logica.
+Valida que el cliente exista y que no tenga pedidos
+en Sales.SalesOrderHeader.
+Usa @Estado y @Mensaje OUTPUT (200/400/500), TRY/CATCH,
+transacciones y COMMIT/ROLLBACK.
 
-Este archivo contiene únicamente comentarios; no modifica la base.
+Precondiciones: Base AdventureWorks2014 restaurada y limpia.
+
+Evidencia: 03_programacion_tsql\Evidencia_SP_Customer\spd_Customer.png
 */
 
 SET QUOTED_IDENTIFIER ON;

@@ -1,15 +1,25 @@
 /*
-Proyecto integrador ABD — PLANTILLA SIN IMPLEMENTACIÓN
-Archivo: 11_spi_customer.sql
-Equipo: PENDIENTE
+Proyecto integrador ABD
+Archivo: 03_programacion_tsql/11_spi_customer.sql
+Equipo: Equipo 1
 
-TODO: Insertar en Sales.Customer: implementar spi_customer con esquema explícito. Validar campos, duplicados, existencia y claves foráneas; documentar dependencias y asegurar atomicidad. Devolver el identificador nuevo mediante OUTPUT; revisar cómo lo genera el modelo. Usar @Estado y @Mensaje OUTPUT (200/400/500), TRY/CATCH, transacciones, COMMIT/ROLLBACK y ERROR_MESSAGE según el enunciado. Definir parámetros y contrato; probar casos válidos, inválidos y errores controlados.
 
-Precondiciones: PENDIENTE
-Parámetros y resultados esperados: PENDIENTE
-Evidencia de ejecución: PENDIENTE
+Insertar en Sales.Customer: implementar spi_customer.
+Un cliente es persona O tienda, exactamente uno.
+Valida duplicados (PersonID / StoreID), existencia de PersonID,
+StoreID y TerritoryID, y CreditLimit negativo.
+Devuelve el identificador nuevo mediante @NuevoId OUTPUT.
+Usa @Estado y @Mensaje OUTPUT (200/400/500), TRY/CATCH,
+transacciones y COMMIT/ROLLBACK.
 
-Este archivo contiene únicamente comentarios; no modifica la base.
+AccountNumber NO se inserta: es columna calculada,
+se genera sola como 'AW' + CustomerID con 8 digitos.
+
+Precondiciones: Base AdventureWorks2014 restaurada y limpia.
+Migracion 00_migracion_customer_creditlimit.sql ya corrida
+(Sales.Customer.CreditLimit existe).
+
+Evidencia: 03_programacion_tsql\Evidencia_SP_Customer\spi_Customer.png
 */
 USE AdventureWorks2014;
 GO
