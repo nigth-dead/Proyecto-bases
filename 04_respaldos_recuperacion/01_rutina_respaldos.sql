@@ -78,7 +78,7 @@ GO
 SET NOCOUNT ON;
 
 
--- La base debe existir
+
 
 IF NOT EXISTS (SELECT 1 FROM sys.databases WHERE name = N'AdventureWorks2014')
 BEGIN
@@ -89,9 +89,6 @@ GO
 
 
 -- 1. Modelo de recuperacion FULL (solo la primera vez)
---    Correr esta seccion como sa o usr_admin_abd. En las
---    siguientes corridas el modelo ya es FULL y no se toca,
---    asi usr_backup puede ejecutar el resto del script.
 
 DECLARE @ModeloActual NVARCHAR(20);
 
@@ -142,10 +139,7 @@ BEGIN
     RETURN;
 END;
 
--- Un DIFF o un LOG sin un FULL previo no sirve para recuperar: aqui se
--- frena, no solo se avisa. Si el historial de msdb se perdio al restaurar
--- en otra instancia pero el FULL existe en disco, comentar este bloque
--- solo para esa corrida y verificar la cadena a mano antes de seguir.
+-- Un DIFF o un LOG sin un FULL previo no sirve para recuperar: aqui se frena.
 
 IF @TipoRespaldo IN (N'DIFF', N'LOG')
    AND NOT EXISTS (
@@ -157,7 +151,7 @@ BEGIN
     RETURN;
 END;
 
--- BACKUP LOG exige modelo FULL (si la seccion 1 no lo puso, aqui se frena).
+-- BACKUP LOG exige modelo FULL.
 IF @TipoRespaldo = N'LOG'
    AND (SELECT recovery_model_desc FROM sys.databases WHERE name = N'AdventureWorks2014') <> N'FULL'
 BEGIN
@@ -166,11 +160,7 @@ BEGIN
 END;
 
 -- 3. Respaldo (uno por ejecucion, segun @TipoRespaldo)
---    INIT: el archivo es nuevo en cada corrida (lleva fecha y hora),
---    asi que no se mezcla con respaldos anteriores.
---    COMPRESSION + CHECKSUM + STATS: menos espacio, deteccion de
---    corrupcion y progreso visible.
---    TRY/CATCH: si el BACKUP falla, no se sigue a la verificacion.
+
 
 BEGIN TRY
     IF @TipoRespaldo = N'FULL'
@@ -213,9 +203,7 @@ PRINT N'Respaldo generado: ' + @ArchivoRespaldo;
 PRINT N'Duracion del respaldo: ' + CAST(DATEDIFF(SECOND, @InicioRespaldo, SYSDATETIME()) AS NVARCHAR(10)) + N' segundos.';
 
 
--- 4. Verificacion del archivo recien creado (3 niveles)
---    a) Existe fisicamente y b) tiene tamano mayor que cero en msdb.
---    c) RESTORE VERIFYONLY + HEADERONLY (+ FILELISTONLY en FULL/DIFF).
+-- 4. Verificacion del archivo recien creado 
 
 DECLARE @ArchivoExiste INT = 0;
 EXEC master.dbo.xp_fileexist @ArchivoRespaldo, @ArchivoExiste OUTPUT;
