@@ -1,15 +1,11 @@
 /*
-Proyecto integrador ABD — PLANTILLA SIN IMPLEMENTACIÓN
+Proyecto integrador ABD
 Archivo: 07_spi_product.sql
-Equipo: PENDIENTE
+Equipo: Equipo 1
 
-TODO: Insertar en Production.Product: implementar spi_product con esquema explícito. Validar campos, duplicados, existencia y claves foráneas; documentar dependencias y asegurar atomicidad. Devolver el identificador nuevo mediante OUTPUT; revisar cómo lo genera el modelo. Usar @Estado y @Mensaje OUTPUT (200/400/500), TRY/CATCH, transacciones, COMMIT/ROLLBACK y ERROR_MESSAGE según el enunciado. Definir parámetros y contrato; probar casos válidos, inválidos y errores controlados.
-
-Precondiciones: PENDIENTE
-Parámetros y resultados esperados: PENDIENTE
-Evidencia de ejecución: PENDIENTE
-
-Este archivo contiene únicamente comentarios; no modifica la base.
+Precondiciones: Base AdventureWorks2014 restaurada y limpia, conexion con permisos de escritura.
+Parametros y resultados esperados: @Estado 200 si se creo el producto (@NuevoId con el ProductID nuevo), 400 si falla una validacion (campo obligatorio vacio, precio o costo negativo, ProductNumber duplicado, subcategoria o modelo inexistente), 500 si ocurre un error del servidor.
+Evidencia de ejecucion: 03_programacion_tsql\Evidencia_SP_Product\spi_Product.png
 */
 
 CREATE OR ALTER PROCEDURE Production.spi_product

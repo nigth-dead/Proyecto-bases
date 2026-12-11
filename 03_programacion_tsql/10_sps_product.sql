@@ -1,15 +1,11 @@
 /*
-Proyecto integrador ABD — PLANTILLA SIN IMPLEMENTACIÓN
+Proyecto integrador ABD
 Archivo: 10_sps_product.sql
-Equipo: PENDIENTE
+Equipo: Equipo 1
 
-TODO: Consultar en Production.Product: implementar sps_product con esquema explícito. Permitir uno o todos mediante parámetros opcionales e ISNULL; invocar la UDF correspondiente y devolver las columnas solicitadas. Usar @Estado y @Mensaje OUTPUT (200/400/500), TRY/CATCH, transacciones, COMMIT/ROLLBACK y ERROR_MESSAGE según el enunciado. Definir parámetros y contrato; probar casos válidos, inválidos y errores controlados.
-
-Precondiciones: PENDIENTE
-Parámetros y resultados esperados: PENDIENTE
-Evidencia de ejecución: PENDIENTE
-
-Este archivo contiene únicamente comentarios; no modifica la base.
+Precondiciones: Base AdventureWorks2014 restaurada y limpia, dbo.fn_CalcularPrecioConIVA creada.
+Parametros y resultados esperados: @Estado 200 con el resultado de la consulta, 400 si se pide un ProductID que no existe, 500 si ocurre un error interno. Sin @ProductID devuelve todos los productos; con @ProductID devuelve solo ese. Devuelve Id, Name, ProductNumber, PrecioLista y PrecioConIVA.
+Evidencia de ejecucion: 03_programacion_tsql\Evidencia_SP_Product\sps_Product.png
 */
 
 
