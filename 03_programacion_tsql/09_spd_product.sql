@@ -8,6 +8,10 @@ Parametros y resultados esperados: @Estado 200 si se dio de baja el producto, 40
 Evidencia de ejecucion: 03_programacion_tsql\Evidencia_SP_Product\spd_Product.png
 */
 
+SET QUOTED_IDENTIFIER ON;
+SET ANSI_NULLS ON;
+GO
+    
 CREATE OR ALTER PROCEDURE Production.spd_product
     @ProductID INT,
     @Estado INT OUTPUT,
