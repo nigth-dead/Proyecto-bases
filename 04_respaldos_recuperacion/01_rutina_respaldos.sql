@@ -118,7 +118,7 @@ GO
 --      N'DIFF'  respaldo diferencial (.bak, solo cambios desde el ultimo FULL)
 --      N'LOG'   respaldo del log de transacciones (.trn)
 
-DECLARE @TipoRespaldo NVARCHAR(10) = UPPER(LTRIM(RTRIM(N'LOG')));
+DECLARE @TipoRespaldo NVARCHAR(10) = UPPER(LTRIM(RTRIM(N'FULL')));
 DECLARE @RutaRespaldo NVARCHAR(260) = N'/var/opt/mssql/backups/';
 DECLARE @FechaHora NVARCHAR(15) = FORMAT(GETDATE(), 'yyyyMMdd_HHmmss');
 DECLARE @InicioRespaldo DATETIME2 = SYSDATETIME();
