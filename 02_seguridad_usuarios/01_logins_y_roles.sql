@@ -1,7 +1,7 @@
 /*
 Proyecto integrador ABD
 Archivo: 01_logins_y_roles.sql
-Equipo: PENDIENTE (responsable de seguridad: Emmanuel)
+Equipo: Equipo 1 (responsable de seguridad: Emmanuel)
 
 Fase 2 - Seguridad, esquemas y administracion de usuarios (7 puntos).
 
