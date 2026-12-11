@@ -1,7 +1,7 @@
 /*
 Proyecto integrador ABD
 Archivo: 05_spd_employee.sql
-Equipo: PENDIENTE
+Equipo: Equipo 1
 
 TODO: Eliminar en HumanResources.Employee: implementar spd_employee con esquema explícito. Validar campos, duplicados, existencia y claves foráneas; documentar dependencias y asegurar atomicidad. Usar @Estado y @Mensaje OUTPUT (200/400/500), TRY/CATCH, transacciones, COMMIT/ROLLBACK y ERROR_MESSAGE según el enunciado. Definir parámetros y contrato; probar casos válidos, inválidos y errores controlados.
 
