@@ -7,6 +7,8 @@ Precondiciones: Base AdventureWorks2014 restaurada y limpia, conexion con permis
 Parametros y resultados esperados: @Estado 200 si se creo el producto (@NuevoId con el ProductID nuevo), 400 si falla una validacion (campo obligatorio vacio, precio o costo negativo, ProductNumber duplicado, subcategoria o modelo inexistente), 500 si ocurre un error del servidor.
 Evidencia de ejecucion: 03_programacion_tsql\Evidencia_SP_Product\spi_Product.png
 */
+USE AdventureWorks2014;
+GO
 
 SET QUOTED_IDENTIFIER ON;
 SET ANSI_NULLS ON;

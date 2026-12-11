@@ -11,6 +11,8 @@ Evidencia de ejecución: 03_programacion_tsql\Evidencia_SP_Employee\spu_Employee
 
 Este archivo contiene únicamente comentarios; no modifica la base.
 */
+USE AdventureWorks2014;
+GO
 
 CREATE OR ALTER PROCEDURE HumanResources.spu_employee
     @BusinessEntityID INT,

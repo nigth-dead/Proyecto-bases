@@ -17,7 +17,8 @@ Migracion 00_migracion_customer_creditlimit.sql ya corrida
 
 Evidencia: 03_programacion_tsql\Evidencia_SP_Customer\sps_Customer.png
 */
-
+USE AdventureWorks2014;
+GO
 
 SET QUOTED_IDENTIFIER ON;
 SET ANSI_NULLS ON;

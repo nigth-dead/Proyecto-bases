@@ -7,6 +7,8 @@ Precondiciones: Base AdventureWorks2014 restaurada y limpia, dbo.fn_CalcularPrec
 Parametros y resultados esperados: @Estado 200 con el resultado de la consulta, 400 si se pide un ProductID que no existe, 500 si ocurre un error interno. Sin @ProductID devuelve todos los productos; con @ProductID devuelve solo ese. Devuelve Id, Name, ProductNumber, PrecioLista y PrecioConIVA.
 Evidencia de ejecucion: 03_programacion_tsql\Evidencia_SP_Product\sps_Product.png
 */
+USE AdventureWorks2014;
+GO
 
 SET QUOTED_IDENTIFIER ON;
 SET ANSI_NULLS ON;

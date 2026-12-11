@@ -20,7 +20,8 @@ al insertar/actualizar tablas con indices (Msg 1934, como le paso a spi_product)
 
 Evidencia de ejecucion: 03_programacion_tsql\Evidencia_Vistas\vw_Empleados.png, 03_programacion_tsql\Evidencia_Vistas\vw_DirectorioPersonasFinanzas.png, 03_programacion_tsql\Evidencia_Vistas\vw_ClientesTerritorios.png
 */
-
+USE AdventureWorks2014;
+GO
 
 SET QUOTED_IDENTIFIER ON;
 SET ANSI_NULLS ON;

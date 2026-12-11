@@ -16,6 +16,8 @@ Precondiciones: Base AdventureWorks2014 restaurada y limpia.
 
 Evidencia: 03_programacion_tsql\Evidencia_SP_Customer\spd_Customer.png
 */
+USE AdventureWorks2014;
+GO
 
 SET QUOTED_IDENTIFIER ON;
 SET ANSI_NULLS ON;

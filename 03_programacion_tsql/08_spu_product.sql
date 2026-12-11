@@ -7,6 +7,8 @@ Precondiciones: Base AdventureWorks2014 restaurada y limpia, producto existente 
 Parametros y resultados esperados: @Estado 200 si se actualizo el producto, 400 si el producto no existe o si un valor enviado no pasa la validacion, 500 si ocurre un error interno. Actualizacion parcial: NULL es conservar el valor actual.
 Evidencia de ejecucion: 03_programacion_tsql\Evidencia_SP_Product\spu_Product.png
 */
+USE AdventureWorks2014;
+GO
 
 SET QUOTED_IDENTIFIER ON;
 SET ANSI_NULLS ON;

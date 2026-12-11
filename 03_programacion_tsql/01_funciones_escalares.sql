@@ -18,6 +18,8 @@ Cada funcion devuelve NULL si la entrada es NULL, fn_CalcularEdad devuelve la ed
 -- ===========================================================
 -- dbo.fn_CalcularEdad
 -- Edad exacta en años / años cumplidos a la fecha actual.
+USE AdventureWorks2014;
+GO
 
 CREATE OR ALTER FUNCTION dbo.fn_CalcularEdad
 (

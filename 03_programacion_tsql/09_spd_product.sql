@@ -7,6 +7,8 @@ Precondiciones: Base AdventureWorks2014 restaurada y limpia, producto existente 
 Parametros y resultados esperados: @Estado 200 si se dio de baja el producto, 400 si el producto no existe o si ya estaba dado de baja, 500 si ocurre un error interno. Baja logica: se marca DiscontinuedDate con la fecha actual, no es DELETE fisico.
 Evidencia de ejecucion: 03_programacion_tsql\Evidencia_SP_Product\spd_Product.png
 */
+USE AdventureWorks2014;
+GO
 
 SET QUOTED_IDENTIFIER ON;
 SET ANSI_NULLS ON;
