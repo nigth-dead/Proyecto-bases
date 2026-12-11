@@ -1,16 +1,15 @@
 /*
-Proyecto integrador ABD — PLANTILLA SIN IMPLEMENTACIÓN
+Proyecto integrador ABD
 Archivo: 01_funciones_escalares.sql
-Equipo: PENDIENTE
+Equipo: Equipo 1
 
-TODO: Implementar dbo.fn_CalcularEdad, dbo.fn_CalcularPrecioConIVA (16%) y dbo.fn_EvaluarCredito (umbral 7500). Definir tipos, precisión, NULL y fechas límite; probar cumpleaños y límites monetarios.
-
-Precondiciones: PENDIENTE
-Parámetros y resultados esperados: PENDIENTE
-Evidencia de ejecución: PENDIENTE
-
-Este archivo contiene únicamente comentarios; no modifica la base.
-*/ 
+Precondiciones: Base AdventureWorks2014 restaurada y limpia.
+Parametros y resultados esperados:
+- dbo.fn_CalcularEdad(@FechaNacimiento DATE) devuelve la edad exacta en anos cumplidos a la fecha actual; devuelve NULL si la entrada es NULL.
+- dbo.fn_CalcularPrecioConIVA(@PrecioLista MONEY) aplica 16% de IVA al precio de lista; devuelve NULL si la entrada es NULL. Ejemplo: SELECT dbo.fn_CalcularPrecioConIVA(100); devuelve 116.00.
+- dbo.fn_EvaluarCredito(@LimiteCredito MONEY) devuelve 'Aprobado' si el limite es mayor o igual a $7,500, 'No aprobado' si es menor; devuelve NULL si la entrada es NULL.
+Evidencia de ejecucion: 03_programacion_tsql\Evidencia_Funciones\fn_CalcularEdad.png, 03_programacion_tsql\Evidencia_Funciones\fn_CalcularPrecioConIVA.png, 03_programacion_tsql\Evidencia_Funciones\fn_EvaluarCredito.png
+*/
 
 /*
 Cada funcion devuelve NULL si la entrada es NULL, fn_CalcularEdad devuelve la edad exacta en años
