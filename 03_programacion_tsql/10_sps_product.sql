@@ -8,7 +8,10 @@ Parametros y resultados esperados: @Estado 200 con el resultado de la consulta, 
 Evidencia de ejecucion: 03_programacion_tsql\Evidencia_SP_Product\sps_Product.png
 */
 
-
+SET QUOTED_IDENTIFIER ON;
+SET ANSI_NULLS ON;
+GO
+    
 CREATE OR ALTER PROCEDURE Production.sps_product
     @ProductID INT = NULL,
     @Estado INT OUTPUT,
