@@ -192,7 +192,7 @@ Esta plantilla contiene tareas pendientes, no una solución terminada. Completen
 
 **Docente:** MILLAN MARTINEZ MAX WILLIAM 
 **Fecha de entrega:** 11/12/2026 
-**Enlace público de descarga del ZIP final:**https://uvmx-my.sharepoint.com/:u:/r/personal/zs24013382_estudiantes_uv_mx/_layouts/15/onedrive.aspx?id=%2Fpersonal%2Fzs24013382%5Festudiantes%5Fuv%5Fmx%2FDocuments%2FAdventureWorks2014%5FFINAL%5F20261211%2Ezip&parent=%2Fpersonal%2Fzs24013382%5Festudiantes%5Fuv%5Fmx%2FDocuments&share=cQqiEJPlbKuQToRlSCSMcGX1EgUDwgWd2RkEpIL0T2XGjByrRg
+**Enlace público de descarga de la base final:**https://drive.google.com/drive/folders/1M4D0Qsc_8ncZk0V0dZ1KLYhN1LhbRsZ4?usp=sharing
 
 ### Inicio desde cero
 
