@@ -1,7 +1,7 @@
 /*
 Proyecto integrador ABD
 Archivo: 04_respaldos_recuperacion/01_rutina_respaldos.sql
-Equipo: PENDIENTE
+Equipo: 1
 
 Fase 5 - Respaldos y recuperacion (4 puntos). Version 2.
 
@@ -70,11 +70,6 @@ Evidencia de ejecucion: 05_notebooks/03_simulacro_restauracion.ipynb
 historial de msdb que imprime este script al final. Guardar captura del
 mensaje "BACKUP DATABASE/LOG successfully processed" y de
 RESTORE VERIFYONLY.
-
-NOTA: RESTORE VERIFYONLY comprueba que el medio se puede leer y que el
-respaldo esta completo; NO garantiza al 100% que el restore va a
-funcionar. La unica prueba real es el simulacro del notebook 03, que
-ademas corre DBCC CHECKDB sobre la base restaurada.
 */
 
 USE master;
@@ -82,9 +77,9 @@ GO
 
 SET NOCOUNT ON;
 
--- ============================================================
--- 0. La base debe existir
--- ============================================================
+
+-- La base debe existir
+
 IF NOT EXISTS (SELECT 1 FROM sys.databases WHERE name = N'AdventureWorks2014')
 BEGIN
     RAISERROR (N'La base AdventureWorks2014 no existe. Aplicar primero 01_restauracion/01_restore_adventureworks.sql.', 16, 1);
@@ -92,12 +87,12 @@ BEGIN
 END;
 GO
 
--- ============================================================
+
 -- 1. Modelo de recuperacion FULL (solo la primera vez)
 --    Correr esta seccion como sa o usr_admin_abd. En las
 --    siguientes corridas el modelo ya es FULL y no se toca,
 --    asi usr_backup puede ejecutar el resto del script.
--- ============================================================
+
 DECLARE @ModeloActual NVARCHAR(20);
 
 SELECT @ModeloActual = recovery_model_desc
@@ -116,13 +111,13 @@ BEGIN
 END;
 GO
 
--- ============================================================
+
 -- 2. Parametros de la rutina
 --    CAMBIAR SOLO @TipoRespaldo en cada ejecucion:
 --      N'FULL'  respaldo completo (.bak)
 --      N'DIFF'  respaldo diferencial (.bak, solo cambios desde el ultimo FULL)
 --      N'LOG'   respaldo del log de transacciones (.trn)
--- ============================================================
+
 DECLARE @TipoRespaldo NVARCHAR(10) = UPPER(LTRIM(RTRIM(N'FULL')));
 DECLARE @RutaRespaldo NVARCHAR(260) = N'/var/opt/mssql/backups/';
 DECLARE @FechaHora NVARCHAR(15) = FORMAT(GETDATE(), 'yyyyMMdd_HHmmss');
@@ -151,6 +146,7 @@ END;
 -- frena, no solo se avisa. Si el historial de msdb se perdio al restaurar
 -- en otra instancia pero el FULL existe en disco, comentar este bloque
 -- solo para esa corrida y verificar la cadena a mano antes de seguir.
+
 IF @TipoRespaldo IN (N'DIFF', N'LOG')
    AND NOT EXISTS (
        SELECT 1 FROM msdb.dbo.backupset
@@ -169,14 +165,13 @@ BEGIN
     RETURN;
 END;
 
--- ============================================================
 -- 3. Respaldo (uno por ejecucion, segun @TipoRespaldo)
 --    INIT: el archivo es nuevo en cada corrida (lleva fecha y hora),
 --    asi que no se mezcla con respaldos anteriores.
 --    COMPRESSION + CHECKSUM + STATS: menos espacio, deteccion de
 --    corrupcion y progreso visible.
 --    TRY/CATCH: si el BACKUP falla, no se sigue a la verificacion.
--- ============================================================
+
 BEGIN TRY
     IF @TipoRespaldo = N'FULL'
     BEGIN
@@ -217,11 +212,11 @@ END CATCH;
 PRINT N'Respaldo generado: ' + @ArchivoRespaldo;
 PRINT N'Duracion del respaldo: ' + CAST(DATEDIFF(SECOND, @InicioRespaldo, SYSDATETIME()) AS NVARCHAR(10)) + N' segundos.';
 
--- ============================================================
+
 -- 4. Verificacion del archivo recien creado (3 niveles)
 --    a) Existe fisicamente y b) tiene tamano mayor que cero en msdb.
 --    c) RESTORE VERIFYONLY + HEADERONLY (+ FILELISTONLY en FULL/DIFF).
--- ============================================================
+
 DECLARE @ArchivoExiste INT = 0;
 EXEC master.dbo.xp_fileexist @ArchivoRespaldo, @ArchivoExiste OUTPUT;
 
@@ -259,10 +254,10 @@ BEGIN
 END;
 GO
 
--- ============================================================
+
 -- 5. Historial de la cadena (msdb) y estado del modelo
 --    Tipo en backupset: D = FULL, I = DIFF, L = LOG.
--- ============================================================
+
 USE master;
 GO
 
@@ -284,17 +279,4 @@ WHERE bs.database_name = N'AdventureWorks2014'
 ORDER BY bs.backup_start_date DESC;
 GO
 
-/*
--- ============================================================
--- 6. OPCIONAL: limpieza por retencion (NO se ejecuta por defecto)
---    Borrar solo respaldos con mas de 14 dias, y solo despues de
---    verificar que la cadena completa sigue intacta. Probar primero
---    en laboratorio: un borrado aqui no se puede deshacer y romper
---    la cadena deja sin efecto los LOG posteriores.
---    xp_delete_file: primer parametro 0 = archivos de respaldo,
---    segundo = carpeta, tercero = extension, cuarto = fecha limite,
---    quinto = 1 (borrar tambien en subcarpetas).
--- ============================================================
-EXEC master.dbo.xp_delete_file 0, N'/var/opt/mssql/backups/', N'bak', DATEADD(DAY, -14, GETDATE()), 1;
-EXEC master.dbo.xp_delete_file 0, N'/var/opt/mssql/backups/', N'trn', DATEADD(DAY, -14, GETDATE()), 1;
-*/
+
